@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8f7f2"><title>MemeLab — Meme Studio</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f7f2;color:#20231d;font:15px/1.45 Arial,Helvetica,sans-serif}header{border-bottom:1px solid #d5d6ca;background:#fffef9}nav,main{width:min(1200px,92%);margin:auto}nav{height:70px;display:flex;gap:36px;align-items:center}a{color:inherit;text-decoration:none}.brand{display:flex;align-items:center;gap:9px;font-size:24px;font-weight:900;letter-spacing:-1.6px}.logo{background:#c4ef71;border:2px solid;border-radius:9px;width:34px;height:31px;display:grid;place-content:center;font:bold 21px monospace;letter-spacing:-4px;padding-right:4px;transform:rotate(-6deg)}.navlink{font-weight:bold;font-size:14px}.navlink:first-of-type{margin-left:auto}.heading{display:flex;align-items:end;justify-content:space-between;margin:38px 0 24px}h1{font-size:clamp(40px,5vw,67px);letter-spacing:-.075em;line-height:1;margin:0}h1 span{color:#729e36}.heading p{color:#60635a;margin:10px 0 0}.workspace{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(290px,1fr);gap:22px;align-items:start}.card{border:1px solid #c9cbbe;border-radius:15px;background:#fffefa;overflow:hidden}.cardhead,.foot{display:flex;align-items:center;justify-content:space-between;padding:17px 21px}.cardhead{border-bottom:1px solid #d5d6ca}h2,h3{margin:0;letter-spacing:-.045em}h2{font-size:21px}h3{font-size:17px}.live,.micro,label,.counter{font-size:11px;font-weight:700;letter-spacing:.075em;text-transform:uppercase}.live{background:#e6f3d5;color:#43612b;border-radius:20px;padding:4px 9px}.live:before{content:'●';margin-right:5px}.stage{background-color:#eaece2;background-image:radial-gradient(#c7cabe .9px,transparent .9px);background-size:9px 9px;display:grid;place-items:center;padding:24px}.stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:470px;box-shadow:0 4px 15px #17201924}.foot{font-size:13px;color:#5a6052;gap:8px}.foot b{color:#282d22}.controls{padding:20px;display:grid;gap:15px}.sectionhead{display:flex;align-items:center;justify-content:space-between}.fields{display:grid;gap:10px}label{display:block;color:#565b50;margin-bottom:5px}textarea,select{width:100%;border:1px solid #cccfc2;background:#fffefa;border-radius:7px;padding:10px 12px;font:inherit;color:inherit}textarea{height:45px;resize:vertical;min-height:44px}button,.upload{cursor:pointer;font:600 14px Arial;color:inherit;background:#fffefa;border:1px solid #c4c8b8;border-radius:8px;padding:11px 15px}button:hover,.upload:hover{border-color:#565f47;background:#f1f3e9}.primary{background:#c5f179;border:1px solid #20231d;box-shadow:0 2px #20231d;padding:13px 21px}.primary:hover{background:#b4e367}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.slider{display:flex;align-items:center;gap:6px;height:40px}.slider input{width:100%;min-width:0;accent-color:#567e31}.divider{border-top:1px solid #dedfd4;padding-top:15px}.upload{position:relative;display:block;text-align:center;border-style:dashed;text-transform:none;letter-spacing:0;margin:0}.upload input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.upload:focus-within,:focus-visible{outline:3px solid #498328;outline-offset:2px}.templates{margin:32px 0 48px;scroll-margin-top:20px}.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}.tile{text-align:left;padding:7px;border-radius:11px}.tile canvas{width:100%;display:block;border-radius:5px;aspect-ratio:2.4;object-fit:cover}.tile span{display:block;margin:8px 4px 3px}.tile[aria-pressed=true]{outline:2px solid #6b8e42;background:#edf7df}.quiet{border:0;background:transparent;padding:5px;font-size:13px;color:#59634d}.status{font-size:13px}.status:empty{display:none}footer{border-top:1px solid #d5d6ca;padding:18px 4%;font-size:12px;color:#666b5e}@media(max-width:780px){.workspace{grid-template-columns:1fr}.heading{align-items:center}.stage canvas{max-height:450px}.tiles{grid-template-columns:1fr 1fr}nav{gap:20px}.heading{margin-top:24px}.stage{padding:14px}}@media(max-width:490px){nav{height:56px}.brand{font-size:21px}.heading{align-items:start;gap:14px;flex-direction:column}.primary{width:100%}.controls{padding:16px}.cardhead,.foot{padding:13px 16px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><header><nav><a href="#studio" class="brand"><span class="logo" aria-hidden="true">:)</span>MemeLab</a><a class="navlink" href="#studio">Studio</a><a class="navlink" href="#templates">Templates</a></nav></header><main id="studio"><section class="heading"><div><h1>Meme studio<span>.</span></h1><p>Pick a template, add your caption, and make it yours.</p></div><button id="download" class="primary">↓ &nbsp;Download PNG</button></section><div class="workspace"><section class="card"><div class="cardhead"><h2>Canvas</h2><span class="live">Live preview</span></div><div class="stage"><canvas id="preview" width="1000" height="800" aria-label="Live meme preview" role="img"></canvas></div><div class="foot"><b id="current"></b><span id="dimensions"></span></div></section><section class="card"><div class="cardhead"><h2>Editor</h2><button class="quiet" id="reset">↺ Reset</button></div><div class="controls"><h3>Captions</h3><div class="fields"><div><label for="topText">Top text</label><textarea id="topText" maxlength="200"></textarea></div><div><label for="bottomText">Bottom text</label><textarea id="bottomText" maxlength="200"></textarea></div></div><div class="row divider"><div><label for="font">Typeface</label><select id="font"><option value="Impact">Impact</option><option value="Arial">Arial Bold</option><option value="Georgia">Georgia</option></select></div><div><label for="size">Text size</label><div class="slider"><input id="size" type="range" min="32" max="96" value="66"><output for="size" id="sizeValue">66</output></div></div></div><div class="divider"><label class="upload">↑ &nbsp; Upload your own image<input type="file" id="upload" accept="image/png,image/jpeg,image/webp,image/gif"></label></div><div class="status" role="status" id="status"></div></div></section></div><section class="templates" id="templates"><h2>Template library</h2><div class="tiles" id="tiles"></div></section></main><footer>MemeLab Studio</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const templates = [
+ {name:'Desk frog',lines:['ME AT 9:00 AM','ALREADY ON A BREAK'],sky:'#f4bf72',wall:'#e49d54',table:'#dd9168',body:'#9ab771',animal:'frog'},
+ {name:'Deadline cat',lines:['DEADLINE TOMORROW','PLENTY OF TIME'],sky:'#c9c4ed',wall:'#afa9d3',table:'#ad8fa8',body:'#eca45f',animal:'cat'},
+ {name:'Coffee bear',lines:['ONE MORE COFFEE','THEN I WILL START'],sky:'#a8d5d1',wall:'#85b8bc',table:'#c7a380',body:'#bc8764',animal:'bear'},
+ {name:'Night shift',lines:['JUST ONE LAST FIX','THE SUN IS UP'],sky:'#687398',wall:'#556082',table:'#aa8880',body:'#a9ba84',animal:'night'}
+];
+const ink='#302e27';
+function artwork(ctx,t){
+ const path=(d,fill,stroke=ink,w=6)=>{const p=new Path2D(d);if(fill){ctx.fillStyle=fill;ctx.fill(p)}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke(p)}};
+ const ellipse=(x,y,rx,ry,fill,stroke=ink,w=6)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}};
+ const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
+ ctx.save();ctx.scale(ctx.canvas.width/1000,ctx.canvas.height/800);ctx.lineJoin='round';ctx.lineCap='round';
+ rect(0,0,1000,800,t.sky);
+ for(let y=0;y<615;y+=14)for(let x=y%28?0:7;x<1000;x+=14)ellipse(x,y,1.6,1.6,t.wall,null);
+ path('M-15 110 L232 76 L232 438 L-15 475 Z','#f7deb0');path('M0 130 L210 101 L210 417 L0 450Z',t.animal==='night'?'#444c70':'#c4d6c4');
+ ellipse(139,200,36,36,'#f5cd7d',null);path('M0 379 Q72 240 119 324 Q172 229 209 273 L209 416 L0 448Z','#94aa91',null);path('M87 120 L87 434 M0 283 L210 251',null,'#eee0ba',12);
+ rect(0,599,1000,201,t.table);path('M0 599 H1000',null);for(const [x,y,w] of [[30,650,97],[350,703,156],[780,659,130],[113,750,180]])path('M'+x+' '+y+'q35 -4 '+w+' 0',null,'#925f49',3);
+ // Slouched studio mascot and desk props.
+ path('M245 599 Q239 483 321 440 Q410 398 527 444 Q608 474 620 600Z',t.body);
+ if(t.animal==='cat'){path('M283 348 L273 190 L395 270 M435 268 L563 174 L550 354Z',t.body);path('M298 287 L292 222 L345 269 M488 264 L539 214 L528 285','#e7ae99',null)}
+ if(t.animal==='bear'){ellipse(302,280,62,64,t.body);ellipse(520,266,59,63,t.body)}
+ ellipse(412,370,166,115,t.body);
+ if(t.animal==='frog'||t.animal==='night'){ellipse(340,282,58,57,t.body);ellipse(479,278,58,58,t.body)}
+ for(const [x,y] of [[343,294],[479,290]]){ellipse(x,y,37,30,'#fff1c9');ellipse(x+14,y+4,10,15,ink,null);path('M'+(x-39)+' '+(y-5)+'q35 -27 77 -4',null,ink,6)}
+ path('M332 382 Q397 415 496 371',null,ink,7);ellipse(312,367,20,8,'#d59378',null);ellipse(519,352,17,7,'#d59378',null);
+ path('M284 510 Q251 568 293 586 Q342 600 376 562 Q392 535 367 524 Q344 519 324 540',t.body);
+ ellipse(687,619,182,16,'#9d755d',null);path('M464 569 L709 551 L827 586 L592 614 L459 583Z','#adae9c');path('M597 584 L650 389 Q653 380 665 380 L865 393 Q878 394 873 407 L823 587Z','#d4d7c9');ellipse(741,487,17,16,'#a9b29b',null);
+ path('M182 530 Q120 505 130 550 Q135 574 179 568',null,ink,15);path('M182 530 Q126 512 137 550 Q143 565 179 562',null,'#f5e8c9',6);path('M165 512 L255 512 L247 591 Q205 609 177 588Z','#f6e5bd');ellipse(210,513,46,10,'#705448');path('M199 485 Q182 471 200 453 M223 480 Q240 460 226 445',null,'#fff0cc',5);
+ ctx.restore();
+}
+const canvas=$('preview'),ctx=canvas.getContext('2d');
+let selected=0,photo=null,photoName='',loadId=0;
+function caption(value,bottom){
+ const text=value.trim().toUpperCase();if(!text)return;
+ const w=canvas.width,h=canvas.height,limit=w*.93;
+ let px=Math.min(w,h*1.25)*Number($('size').value)/1000,lines;
+ do{
+ ctx.font='900 '+px+'px '+$('font').value+', Arial Black, sans-serif';lines=[];
+ for(const para of text.split('\n')){let line='';for(const word of para.split(/\s+/)){const test=line?line+' '+word:word;if(line&&ctx.measureText(test).width>limit){lines.push(line);line=word}else line=test}lines.push(line)}
+ if(lines.length*px*1.12<=h*.40||px<=2)break;px*=.9;
+ }while(true);
+ ctx.textBaseline='top';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=Math.max(1,px*.115);ctx.strokeStyle='#231f1b';ctx.fillStyle='#fffdfa';
+ const y=bottom?h-h*.035-lines.length*px*1.12:h*.033;
+ lines.forEach((line,i)=>{ctx.strokeText(line,w/2,y+i*px*1.12,limit);ctx.fillText(line,w/2,y+i*px*1.12,limit)});
+}
+function render(){
+ if(photo)ctx.drawImage(photo,0,0,canvas.width,canvas.height);else artwork(ctx,templates[selected]);
+ caption($('topText').value,false);caption($('bottomText').value,true);
+ $('sizeValue').value=$('size').value;$('current').textContent=photo?photoName:templates[selected].name;$('dimensions').textContent=canvas.width+' × '+canvas.height+' px';
+ canvas.setAttribute('aria-label',[$('current').textContent,$('topText').value,$('bottomText').value].filter(Boolean).join('. '));
+ [...$('tiles').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(!photo&&i===selected)));
+}
+function choose(i){loadId++;photo=null;selected=i;canvas.width=1000;canvas.height=800;[$('topText').value,$('bottomText').value]=templates[i].lines;$('status').textContent='';render()}
+templates.forEach((t,i)=>{const b=document.createElement('button'),c=document.createElement('canvas'),s=document.createElement('span');c.width=320;c.height=256;c.setAttribute('aria-hidden','true');artwork(c.getContext('2d'),t);s.textContent=t.name;b.className='tile';b.append(c,s);b.onclick=()=>choose(i);$('tiles').append(b)});
+for(const id of ['topText','bottomText','font','size'])$(id).oninput=render;
+$('reset').onclick=()=>{$('size').value=66;$('font').value='Impact';choose(0)};
+$('upload').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';const ticket=++loadId,url=URL.createObjectURL(f),img=new Image();try{img.src=url;await img.decode();if(ticket!==loadId)return;const scale=Math.min(1,2400/Math.max(img.width,img.height));canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));photo=img;photoName=f.name;$('status').textContent='Image loaded.';render()}catch{if(ticket===loadId)$('status').textContent='Could not open that image. Try a PNG or JPEG.'}finally{URL.revokeObjectURL(url)}};
+$('download').onclick=()=>{canvas.toBlob(blob=>{if(!blob){$('status').textContent='Export failed. Please try again.';return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='memelab-'+(photo?'custom':templates[selected].name.toLowerCase().replaceAll(' ','-'))+'.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)},'image/png')};
+choose(0);
+</script></body></html>
